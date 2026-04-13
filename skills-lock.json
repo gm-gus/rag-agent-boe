@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "skills": {
+    "langchain-rag": {
+      "source": "langchain-ai/langchain-skills",
+      "sourceType": "github",
+      "computedHash": "25f569409285938fcb078ed2d14893f7d620131a28107f7a5c16f48b40bee24a"
+    }
+  }
+}
