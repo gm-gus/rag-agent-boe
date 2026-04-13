@@ -1,11 +1,30 @@
 [project]
 name = "rag-agent-boe"
 version = "0.1.0"
-description = "Add your description here"
+description = "Agentic RAG sobre el Boletín Oficial del Estado (BOE) usando LangGraph, Docling y MongoDB"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "docling>=2.87.0",
     "langchain>=1.2.15",
+    "langchain-mongodb>=0.11.0",
     "langchain-ollama>=1.1.0",
     "langgraph>=1.1.6",
+    "pymongo>=4.16.0",
+    "python-dotenv>=1.0.0",
 ]
+
+[project.scripts]
+boe-query = "my_agent.cli:main"
+boe-ingest = "scripts.ingest:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+    "pytest-cov>=7.1.0",
+    "requests-mock>=1.12.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["my-agent"]
